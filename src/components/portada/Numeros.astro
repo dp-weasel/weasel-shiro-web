@@ -6,13 +6,11 @@ import Ejemplo from "../ui/Ejemplo.astro";
 
 const franja = await leer("franja");
 const { directos } = await leer("horario");
-const { metas } = await leer("metas");
 
 const diasDesde = (fecha: string) => Math.floor((Date.now() - Date.parse(`${fecha}T00:00:00-03:00`)) / 864e5) + 1;
 const calcular = {
   dia: () => `Día ${diasDesde(franja.inicio_canal)}`,
   "directos-por-semana": () => String(directos.length),
-  seguidores: () => (metas[0] ? `${metas[0].actual}/${metas[0].meta}` : "–"),
 };
 const items = franja.datos.map((d) =>
   "auto" in d ? { valor: calcular[d.auto](), etiqueta: d.etiqueta, auto: d.auto === "dia" ? "dia" : undefined } : { ...d, auto: undefined },

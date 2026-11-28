@@ -1,6 +1,6 @@
 ---
 // Portada: banner diagonal, charla entre el Armiño y EDM, equipo, historia,
-// stickers, comandos, metas, videos, reglas, herramientas, apoyo y preguntas.
+// stickers, comandos, videos, reglas, herramientas, apoyo y preguntas.
 // Todos los textos están en src/content/portada/ (un YAML por sección; ver
 // docs/contenido.md). Lo que falta definir lleva una `etiqueta` (EJEMPLO,
 // Idea…) en su YAML (pendientes en los Issues del repo).
@@ -16,7 +16,6 @@ import Personajes from "../components/portada/Personajes.astro";
 import SobreMi from "../components/portada/SobreMi.astro";
 import Emotes from "../components/portada/Emotes.astro";
 import Comandos from "../components/portada/Comandos.astro";
-import Metas from "../components/portada/Metas.astro";
 import Videos from "../components/portada/Videos.astro";
 import Reglas from "../components/portada/Reglas.astro";
 import Apoyar from "../components/portada/Apoyar.astro";
@@ -35,7 +34,6 @@ const equipo = await leer("equipo");
 const historia = await leer("historia");
 const stickers = await leer("stickers");
 const comandos = await leer("comandos");
-const metas = await leer("metas");
 const videos = await leer("videos");
 const reglas = await leer("reglas");
 const herramientas = await leer("herramientas");
@@ -122,12 +120,6 @@ const despedida = await leer("despedida");
       <h2 id="comandos" class="titulo-marca">{comandos.titulo}</h2>
       <Presenta {...comandos.presenta} />
       <Comandos />
-    </section>
-
-    <section class="bloque angosto" aria-labelledby="metas">
-      <h2 id="metas" class="titulo-marca">{metas.titulo}</h2>
-      <Presenta {...metas.presenta} />
-      <Metas />
     </section>
 
     <section class="bloque" aria-labelledby="videos">
