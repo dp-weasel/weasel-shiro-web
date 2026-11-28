@@ -7,6 +7,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { posesEdm } from "./lib/edm";
 import { redes } from "./lib/redes";
+import { nombresIconos } from "./lib/iconos";
 
 /** Un único archivo de src/content/: la colección se llama como el archivo, sin .yaml. */
 function archivo<S extends z.ZodType>(ruta: string, schema: S) {
@@ -23,6 +24,10 @@ const texto = z.string().trim().min(1, "Hay un texto vacío");
 const pose = z.enum(posesEdm, { error: `La pose de EDM tiene que ser una de: ${posesEdm.join(", ")}` });
 /** Etiqueta punteada que marca contenido supuesto (EJEMPLO, Idea…). Borrala cuando el contenido sea real. */
 const etiqueta = texto.optional();
+/** Un ícono de Lucide de los que están en src/lib/iconos.ts. */
+const icono = z.enum(nombresIconos, {
+  error: `El ícono tiene que ser uno de: ${nombresIconos.join(", ")} (para sumar otro, ver src/lib/iconos.ts)`,
+});
 
 /** Quién presenta la sección, con un globo de diálogo arriba del contenido. */
 const presenta = z.discriminatedUnion("quien", [
@@ -143,7 +148,7 @@ const herramientas = archivo(
   "portada/herramientas.yaml",
   z.object({
     titulo: texto,
-    herramientas: z.array(z.object({ emoji: texto, titulo: texto, texto, url: z.string().startsWith("/") })).min(1),
+    herramientas: z.array(z.object({ icono, titulo: texto, texto, url: z.string().startsWith("/") })).min(1),
   }),
 );
 
@@ -152,7 +157,7 @@ const apoyar = archivo(
   z.object({
     titulo: texto,
     presenta,
-    gratis: z.array(z.object({ emoji: texto, que: texto, detalle: texto })),
+    gratis: z.array(z.object({ icono, que: texto, detalle: texto })),
     cafecito: z.object({ url: z.url(), texto, nota: texto.optional() }),
     nota: texto.optional(),
   }),

@@ -19,6 +19,7 @@ import Videos from "../components/portada/Videos.astro";
 import Reglas from "../components/portada/Reglas.astro";
 import Apoyar from "../components/portada/Apoyar.astro";
 import Ejemplo from "../components/ui/Ejemplo.astro";
+import Icono from "../components/ui/Icono.astro";
 import armino from "../assets/brand/weasel-auriculares.svg"; // = RecursosCC/pngTuber/weasel-auriculares.svg (optimizado con svgo)
 import sticker from "../assets/brand/weasel-sticker.png"; // = RecursosCC/pngTuber/weasel-sticker.png (reducido a 1280 px)
 import edmApuntando from "../assets/brand/edm/apuntando.png";
@@ -134,7 +135,7 @@ const despedida = await leer("despedida");
         <div class="tarjetas">
           {herramientas.herramientas.map((h) => (
             <a class="tool-card" href={ruta(h.url)}>
-              <span class="emoji" aria-hidden="true">{h.emoji}</span>
+              <Icono nombre={h.icono} class="icono-tarjeta" />
               <span><strong>{h.titulo} →</strong><br />{h.texto}</span>
             </a>
           ))}
@@ -263,7 +264,7 @@ const despedida = await leer("despedida");
     transition: transform .15s, box-shadow .15s;
   }
   .tool-card:hover { transform: translate(-.15rem, -.15rem); box-shadow: .5rem .5rem 0 var(--amber); }
-  .tool-card .emoji { font-size: 2rem; }
+  .tool-card :global(.icono-tarjeta) { width: 2.25rem; height: 2.25rem; color: var(--vermilion); }
   .tool-card strong { font-size: 1.1rem; }
   .edm-apunta { position: absolute; right: -1rem; top: 50%; width: 8rem; height: auto; transform: translateY(-45%); }
 

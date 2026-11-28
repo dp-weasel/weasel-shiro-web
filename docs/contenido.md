@@ -43,6 +43,8 @@ Cada archivo explica sus campos en los comentarios de arriba (las líneas con `#
 - **`presenta`**: el globo que abre una sección. `quien: armino` o `quien: edm` (con `pose`).
 - **`pose`**: nombre de una imagen de `src/assets/brand/edm/`, sin `.png` (p. ej. `shrug`, `cheer`).
   Para sumar una pose nueva, agregá el PNG ahí y su nombre en `src/lib/edm.ts`.
+- **`icono`**: nombre de un ícono de [Lucide](https://lucide.dev) (p. ej. `heart`, `trophy`). Los que se
+  pueden usar están en `src/lib/iconos.ts`; para sumar otro, copiá su SVG de lucide.dev ahí.
 - **`etiqueta`**: la etiqueta punteada (EJEMPLO, Idea, Próximamente…) que marca lo que todavía es
   supuesto. Cuando el contenido sea real, borrá la línea y la etiqueta desaparece.
 - **`**negrita**`**: en la charla de "Cómo es el canal", lo que va entre dobles asteriscos sale en negrita.

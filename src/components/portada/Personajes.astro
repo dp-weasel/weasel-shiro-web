@@ -4,6 +4,7 @@
 import { Image } from "astro:assets";
 import { leer } from "../../lib/contenido";
 import ArminoVivo from "../marca/ArminoVivo.astro";
+import Icono from "../ui/Icono.astro";
 import edm from "../../assets/brand/edm/saludando.png";
 
 const { personajes } = await leer("equipo");
@@ -15,7 +16,7 @@ const { personajes } = await leer("equipo");
       <div class="retrato">
         {p.id === "weasel" && (
           <div class="foto" title="Acá iría una foto tuya o un recorte de la cámara">
-            <span aria-hidden="true">📷</span>
+            <Icono nombre="camera" />
             <small>Tu foto acá</small>
           </div>
         )}

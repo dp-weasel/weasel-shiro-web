@@ -11,6 +11,7 @@ import { leer } from "../../lib/contenido";
 import { imagenEdm } from "../../lib/imagenes";
 import { normalize } from "../../scripts/comun/text";
 import Bocadillo from "../marca/Bocadillo.astro";
+import Icono from "../ui/Icono.astro";
 
 // Plantillas y reacciones de EDM: src/content/gw2/tierlist-plantillas.yaml y tierlist-edm.yaml.
 const { plantillas } = await leer("tierlist-plantillas");
@@ -44,15 +45,15 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
       </select>
     </label>
     <div class="grupo">
-      <button type="button" class="btn" data-accion="descargar">⬇ Descargar imagen</button>
-      <button type="button" class="btn" data-accion="copiar-imagen" hidden>🖼 Copiar imagen</button>
-      <button type="button" class="btn" data-accion="enlace">🔗 Copiar enlace</button>
-      <button type="button" class="btn" data-accion="pantalla">⛶ Pantalla completa</button>
+      <button type="button" class="btn" data-accion="descargar"><Icono nombre="download" /> Descargar imagen</button>
+      <button type="button" class="btn" data-accion="copiar-imagen" hidden><Icono nombre="image" /> Copiar imagen</button>
+      <button type="button" class="btn" data-accion="enlace"><Icono nombre="link" /> Copiar enlace</button>
+      <button type="button" class="btn" data-accion="pantalla"><Icono nombre="maximize" /> Pantalla completa</button>
     </div>
     <div class="grupo derecha">
-      <button type="button" class="btn" data-accion="edm" aria-pressed="true">🙈 Ocultar a EDM</button>
-      <button type="button" class="btn" data-accion="vaciar" title="Devuelve todas las fichas al banco; las filas quedan como están">↩ Vaciar lista</button>
-      <button type="button" class="btn" data-accion="restablecer" title="Vuelve a las filas S a D, sin fichas">⟲ Restablecer</button>
+      <button type="button" class="btn" data-accion="edm" aria-pressed="true"><Icono nombre="eye-off" cuando="activo" /><Icono nombre="eye" cuando="inactivo" /> <span data-texto>Ocultar a EDM</span></button>
+      <button type="button" class="btn" data-accion="vaciar" title="Devuelve todas las fichas al banco; las filas quedan como están"><Icono nombre="undo-2" /> Vaciar lista</button>
+      <button type="button" class="btn" data-accion="restablecer" title="Vuelve a las filas S a D, sin fichas"><Icono nombre="rotate-ccw" /> Restablecer</button>
     </div>
   </div>
 
@@ -124,8 +125,8 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
       <label>Nombre <input data-fila-nombre maxlength="24" required /></label>
       <label>Color <input type="color" data-fila-color /></label>
       <div class="acciones">
-        <button type="button" class="btn" data-fila="subir">↑ Subir</button>
-        <button type="button" class="btn" data-fila="bajar">↓ Bajar</button>
+        <button type="button" class="btn" data-fila="subir"><Icono nombre="arrow-up" /> Subir</button>
+        <button type="button" class="btn" data-fila="bajar"><Icono nombre="arrow-down" /> Bajar</button>
         <button type="button" class="btn" data-fila="vaciar">Vaciar</button>
         <button type="button" class="btn peligro" data-fila="borrar">Borrar fila</button>
       </div>
@@ -148,6 +149,7 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
     background: var(--surface); color: var(--text); font: inherit;
   }
   .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
     height: 2.5rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: .6rem;
     background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer;
   }
