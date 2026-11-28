@@ -1,0 +1,37 @@
+---
+// Un ícono de Lucide (ver src/lib/iconos.ts). Toma el color del texto y mide
+// 1,15 veces la letra; para otro tamaño, cambiá `font-size` o el ancho desde afuera.
+import { iconos, type NombreIcono } from "../../lib/iconos";
+
+interface Props {
+  nombre: NombreIcono;
+  class?: string;
+  /**
+   * En un botón con aria-pressed: "activo" se ve solo cuando está apretado e
+   * "inactivo" solo cuando no (p. ej. ojo tachado / ojo en "Ocultar a EDM").
+   */
+  cuando?: "activo" | "inactivo";
+}
+const { nombre, class: extra, cuando } = Astro.props;
+---
+
+<svg
+  class:list={["icono", extra]}
+  data-icono={nombre}
+  data-cuando={cuando}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={iconos[nombre]}
+/>
+
+<style>
+  .icono { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+  :global([aria-pressed="false"]) > .icono[data-cuando="activo"],
+  :global([aria-pressed="true"]) > .icono[data-cuando="inactivo"] { display: none; }
+</style>

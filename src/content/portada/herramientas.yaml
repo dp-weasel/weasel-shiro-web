@@ -3,11 +3,11 @@
 titulo: Herramientas
 
 herramientas:
-  - emoji: 💬
+  - icono: messages-square
     titulo: Mensajes de GW2
     texto: Listos para copiar y pegar en el chat del juego.
     url: /gw2/mensajes/
-  - emoji: 🏆
+  - icono: trophy
     titulo: Tierlist de GW2
     texto: Armá la tuya con EDM opinando y compartila.
     url: /gw2/tierlist/

@@ -289,7 +289,7 @@ export function iniciarTierlist(raiz: HTMLElement): void {
   const mostrarEdm = (si: boolean) => {
     raiz.classList.toggle("sin-edm", !si);
     botonEdm.setAttribute("aria-pressed", String(si));
-    botonEdm.textContent = si ? "🙈 Ocultar a EDM" : "👀 Mostrar a EDM";
+    botonEdm.querySelector("[data-texto]")!.textContent = si ? "Ocultar a EDM" : "Mostrar a EDM";
   };
   try {
     mostrarEdm(localStorage.getItem(CLAVE_EDM) !== "no");

@@ -1,10 +1,11 @@
 ---
 // Botones para exportar e importar los mensajes, y el diálogo de importación.
 // La lógica está en src/scripts/mensajes/transferencia-ui.ts (la inicia el editor).
+import Icono from "../ui/Icono.astro";
 ---
 
-<button type="button" class="boton-lado" data-exportar title="Descarga tus mensajes como texto (YAML)">⬇ Exportar</button>
-<button type="button" class="boton-lado" data-importar title="Carga mensajes desde un archivo exportado">⬆ Importar</button>
+<button type="button" class="boton-lado" data-exportar title="Descarga tus mensajes como texto (YAML)"><Icono nombre="download" /> Exportar</button>
+<button type="button" class="boton-lado" data-importar title="Carga mensajes desde un archivo exportado"><Icono nombre="upload" /> Importar</button>
 
 <dialog class="importar" data-importar-dialogo aria-labelledby="importar-titulo">
   <div class="caja">
@@ -12,7 +13,7 @@
     <p class="ayuda">Elegí un archivo exportado desde esta página, o pegá su texto. Se revisa antes de cargar nada.</p>
 
     <div class="fuente">
-      <button type="button" class="secundario" data-importar-elegir>📄 Elegir archivo…</button>
+      <button type="button" class="secundario" data-importar-elegir><Icono nombre="file-text" /> Elegir archivo…</button>
       <input type="file" accept=".yaml,.yml,.txt,text/yaml,text/plain" data-importar-archivo hidden />
       <span class="archivo" data-importar-nombre></span>
     </div>
@@ -45,6 +46,7 @@
 
 <style>
   .boton-lado {
+    display: inline-flex; align-items: center; gap: .45rem;
     height: 2.5rem; padding: 0 1rem;
     border: 1px solid var(--border); border-radius: .6rem;
     background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer;
@@ -85,7 +87,7 @@
   .principal, .secundario { padding: .55rem 1.1rem; border-radius: .6rem; font-weight: 700; }
   .principal { border: 0; background: var(--accent); color: var(--on-accent); }
   .principal:hover { background: var(--accent-strong); }
-  .secundario { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .secundario { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
   .secundario:hover { border-color: var(--accent); }
   .modo {
     display: grid; gap: .2rem; padding: .8rem 1rem; text-align: left;

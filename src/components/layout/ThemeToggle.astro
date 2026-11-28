@@ -1,6 +1,10 @@
+---
+import Icono from "../ui/Icono.astro";
+---
+
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo claro">
-  <span aria-hidden="true" class="icon-sun">☀</span>
-  <span aria-hidden="true" class="icon-moon">☾</span>
+  <Icono nombre="sun" class="icon-sun" />
+  <Icono nombre="moon" class="icon-moon" />
 </button>
 
 <script>
@@ -17,9 +21,10 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--accent);
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    display: inline-grid; place-items: center;
     cursor: pointer;
   }
-  :global(:root[data-theme="dark"]) .icon-moon,
-  :global(:root[data-theme="light"]) .icon-sun { display: none; }
+  :global(:root[data-theme="dark"]) .theme-toggle :global(.icon-moon),
+  :global(:root[data-theme="light"]) .theme-toggle :global(.icon-sun) { display: none; }
 </style>

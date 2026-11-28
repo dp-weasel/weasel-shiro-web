@@ -7,19 +7,19 @@ presenta:
   texto: "Todo suma, y casi todo es gratis. EDM igual prefiere los cafecitos."
 
 gratis:
-  - emoji: 💜
+  - icono: heart
     que: Seguir en Twitch
     detalle: "Y activar la campanita para enterarte cuando arranco."
-  - emoji: 👀
+  - icono: eye
     que: Dejar el directo abierto
     detalle: "Aunque mires de fondo, suma un montón para un canal chico."
-  - emoji: 💬
+  - icono: message-circle
     que: Escribir en el chat
     detalle: "Un “hola” ya cuenta. EDM te va a saludar."
-  - emoji: 🔁
+  - icono: share-2
     que: Compartir
     detalle: "Un clip, un video o esta página con alguien a quien le pueda gustar."
-  - emoji: 👑
+  - icono: crown
     que: Sub con Prime
     detalle: "Si tenés Amazon Prime, tenés una sub gratis por mes para regalar."
 
