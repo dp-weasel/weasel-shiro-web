@@ -9,7 +9,6 @@ el archivo, guardá y listo: con `npm run dev` se ve al instante, y al subir a `
 | Enlaces del menú de arriba                      | `sitio/menu.yaml`                    |
 | **Portada**                                     |                                      |
 | Banner: línea de arriba, nombre, presentación   | `portada/banner.yaml`                |
-| Franja naranja con los números                  | `portada/franja.yaml`                |
 | Cómo es el canal (charla Armiño–EDM)            | `portada/como-es-el-canal.yaml`      |
 | Te presento al equipo                           | `portada/equipo.yaml`                |
 | Cómo empezó todo                                | `portada/historia.yaml`              |
@@ -21,7 +20,6 @@ el archivo, guardá y listo: con `npm run dev` se ve al instante, y al subir a `
 | ¿Querés dar una mano?                           | `portada/apoyar.yaml`                |
 | Preguntas frecuentes                            | `portada/preguntas.yaml`             |
 | Despedida (EDM y el Armiño al final)            | `portada/despedida.yaml`             |
-| Horario de los directos                         | `portada/horario.yaml`               |
 | **Guild Wars 2**                                |                                      |
 | Mensajes de GW2 (un archivo por pestaña)        | `gw2/mensajes/*.yaml`                |
 | Textos de la página de mensajes y frases de EDM | `gw2/pagina-mensajes.yaml`           |

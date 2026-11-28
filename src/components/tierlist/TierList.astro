@@ -11,15 +11,11 @@ import { leer } from "../../lib/contenido";
 import { imagenEdm } from "../../lib/imagenes";
 import { normalize } from "../../scripts/comun/text";
 import Bocadillo from "../marca/Bocadillo.astro";
-import Ejemplo from "../ui/Ejemplo.astro";
 
 // Plantillas y reacciones de EDM: src/content/gw2/tierlist-plantillas.yaml y tierlist-edm.yaml.
 const { plantillas } = await leer("tierlist-plantillas");
 const reaccionesEdm: ReaccionesEdm = await leer("tierlist-edm");
 const { edm_inicio } = await leer("pagina-tierlist");
-
-/** Votación del chat: es una idea todavía sin hacer, así que no se muestra. */
-const MOSTRAR_VOTACION = false;
 
 const fichas = await Promise.all(
   especializaciones.map(async (e) => ({
@@ -121,17 +117,6 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
       esa fila, <kbd>0</kbd> la devuelve y <kbd>←</kbd> <kbd>→</kbd> la mueven.
     </p>
   </section>
-
-  {MOSTRAR_VOTACION && (
-    <aside class="tl-votacion">
-      <Ejemplo texto="Idea" />
-      <h3>Votación del chat</h3>
-      <p>
-        El chat escribe <code>!tier S</code> mientras una ficha está elegida y acá se ve el conteo en vivo. Al cerrar la
-        votación, la ficha va a la fila que ganó. Se puede leer el chat de Twitch sin servidor ni inicio de sesión.
-      </p>
-    </aside>
-  )}
 
   <dialog class="tl-dialogo" data-dialogo>
     <form method="dialog">
@@ -275,9 +260,6 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
   .ayuda { margin: .75rem 0 0; color: var(--muted); font-size: .85rem; }
   kbd { padding: 0 .3rem; border: 1px solid var(--border); border-radius: .25rem; font-size: .8rem; }
 
-  .tl-votacion { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 2px dashed var(--magenta); border-radius: 1rem; }
-  .tl-votacion h3 { margin: .5rem 0 .25rem; }
-  .tl-votacion p { margin: 0; color: var(--muted); font-size: .92rem; }
 
   /* ---------- Diálogo de fila ---------- */
   .tl-dialogo { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); color: var(--text); padding: 1.25rem; width: min(22rem, calc(100vw - 2rem)); }

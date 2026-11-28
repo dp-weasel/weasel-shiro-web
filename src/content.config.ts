@@ -33,11 +33,6 @@ const presenta = z.discriminatedUnion("quien", [
 /** Un turno de la charla: el Armiño o EDM (con su pose) diciendo algo. */
 const turno = presenta;
 
-/** Una fecha AAAA-MM-DD. YAML la convierte en Date si va sin comillas: se acepta igual. */
-const fecha = z
-  .union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha va como AAAA-MM-DD")])
-  .transform((f) => (typeof f === "string" ? f : f.toISOString().slice(0, 10)));
-
 /* ---------------------------------- Sitio ---------------------------------- */
 
 const perfil = archivo(
@@ -72,20 +67,6 @@ const menu = archivo(
 const banner = archivo(
   "portada/banner.yaml",
   z.object({ pestana: texto, descripcion: texto, antetitulo: texto, nombre: texto, intro: texto }),
-);
-
-const franja = archivo(
-  "portada/franja.yaml",
-  z.object({
-    etiqueta,
-    inicio_canal: fecha,
-    datos: z.array(
-      z.union([
-        z.object({ auto: z.enum(["dia", "directos-por-semana"]), etiqueta: texto }),
-        z.object({ valor: z.union([texto, z.number()]).transform(String), etiqueta: texto }),
-      ]),
-    ),
-  }),
 );
 
 const comoEsElCanal = archivo("portada/como-es-el-canal.yaml", z.object({ titulo: texto, charla: z.array(turno).min(1) }));
@@ -187,22 +168,6 @@ const despedida = archivo(
   z.object({ edm: z.object({ pose, texto }), armino_al_final: texto }),
 );
 
-const horario = archivo(
-  "portada/horario.yaml",
-  z.object({
-    zona_horaria: texto,
-    directos: z.array(
-      z.object({
-        dia: z.enum(["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]),
-        hora: z.string().regex(/^\d{1,2}:\d{2}$/, "La hora va como 21:00"),
-        duracion_horas: z.number().positive(),
-        plan: texto,
-        emoji: texto,
-      }),
-    ),
-  }),
-);
-
 /* ----------------------------------- GW2 ----------------------------------- */
 
 // Cada archivo de gw2/mensajes/ es una pestaña de /gw2/mensajes/: agregar un archivo agrega una pestaña.
@@ -278,7 +243,6 @@ export const collections = {
   perfil,
   menu,
   banner,
-  franja,
   "como-es-el-canal": comoEsElCanal,
   equipo,
   historia,
@@ -291,7 +255,6 @@ export const collections = {
   apoyar,
   preguntas,
   despedida,
-  horario,
   mensajes,
   "pagina-mensajes": paginaMensajes,
   "pagina-tierlist": paginaTierlist,

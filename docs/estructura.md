@@ -23,7 +23,7 @@ src/
 │   ├── portada/                Secciones de la portada y el globo que las presenta
 │   ├── mensajes/               Buscador, pestañas, mensaje copiable y editor
 │   ├── tierlist/               La tierlist
-│   └── ui/                     Piezas genéricas: avisos (Toast), etiqueta EJEMPLO, Hero
+│   └── ui/                     Piezas genéricas: avisos (Toast), etiqueta EJEMPLO
 ├── scripts/                  Lógica del navegador
 │   ├── comun/                  Tema, portapapeles, avisos, normalización de texto
 │   ├── mensajes/               Pestañas, búsqueda y edición de mensajes (localStorage)
