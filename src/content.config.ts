@@ -81,7 +81,7 @@ const franja = archivo(
     inicio_canal: fecha,
     datos: z.array(
       z.union([
-        z.object({ auto: z.enum(["dia", "directos-por-semana", "seguidores"]), etiqueta: texto }),
+        z.object({ auto: z.enum(["dia", "directos-por-semana"]), etiqueta: texto }),
         z.object({ valor: z.union([texto, z.number()]).transform(String), etiqueta: texto }),
       ]),
     ),
@@ -130,18 +130,6 @@ const comandos = archivo(
     titulo: texto,
     presenta,
     comandos: z.array(z.object({ comando: texto, que_hace: texto, etiqueta })),
-  }),
-);
-
-const metas = archivo(
-  "portada/metas.yaml",
-  z.object({
-    titulo: texto,
-    presenta,
-    metas: z.array(z.object({ nombre: texto, actual: z.number(), meta: z.number().positive(), unidad: z.string().default("") })),
-    premio: texto.optional(),
-    nota: texto.optional(),
-    etiqueta,
   }),
 );
 
@@ -296,7 +284,6 @@ export const collections = {
   historia,
   stickers,
   comandos,
-  metas,
   videos,
   youtube,
   reglas,
