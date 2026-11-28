@@ -2,6 +2,8 @@
 // El Armiño del pngTuber (RecursosCC/pngTuber): las 4 caras apiladas y se muestra
 // una según data-ojos / data-boca. Parpadea solo; mueve la boca mientras el
 // contenedor tenga data-hablando="true" (lo pone quien lo hace hablar).
+// Las caras se sirven como WebP chicos y no como SVG: hay varios Armiños en la
+// portada y dibujar 4 SVG de 1024 px por cada uno trababa el primer scroll.
 import { Image } from "astro:assets";
 import ojosAbiertos from "../../assets/brand/armino/ojos-abiertos.svg";
 import hablando from "../../assets/brand/armino/hablando.svg";
@@ -13,13 +15,8 @@ interface Props {
   size?: string;
   id?: string;
   class?: string;
-  /** Le pone auriculares dibujados en el mismo estilo plano que el pngTuber. */
-  auriculares?: boolean;
 }
-const { size = "16rem", id, class: extra, auriculares = false } = Astro.props;
-// Vincha de los auriculares, en un lienzo de 1024×1024. Los SVG de las caras tienen
-// un viewBox con el mismo encuadre cuadrado que los PNG originales, así que coinciden.
-const vincha = "M292 425 C 300 245, 460 170, 600 192 C 690 207, 752 270, 772 345";
+const { size = "16rem", id, class: extra } = Astro.props;
 const caras = [
   { src: ojosAbiertos, cara: "abiertos-cerrada" },
   { src: hablando, cara: "abiertos-abierta" },
@@ -37,36 +34,24 @@ const caras = [
   role="img"
   aria-label="El Armiño, la mascota de Weasel"
 >
-  {auriculares && (
-    <svg class="auris" viewBox="0 0 1024 1024" aria-hidden="true">
-      <!-- copa lejana: queda detrás de la cabeza -->
-      <ellipse cx="770" cy="400" rx="48" ry="88" fill="#2b2b2b" stroke="#141414" stroke-width="14" />
-    </svg>
-  )}
   {caras.map((c, i) => (
     <Image
       src={c.src}
       alt=""
       data-cara={c.cara}
-      width={1024}
-      height={1024}
+      format="webp"
+      width={176}
+      height={176}
+      widths={[96, 176, 352]}
+      sizes={size}
       loading={i === 0 ? "eager" : "lazy"}
     />
   ))}
-  {auriculares && (
-    <svg class="auris" viewBox="0 0 1024 1024" aria-hidden="true">
-      <path d={vincha} fill="none" stroke="#141414" stroke-width="58" stroke-linecap="round" />
-      <path d={vincha} fill="none" stroke="#3a3a3a" stroke-width="30" stroke-linecap="round" />
-      <!-- copa cercana, con el aro naranja de la marca -->
-      <ellipse cx="282" cy="470" rx="78" ry="112" fill="#2b2b2b" stroke="#141414" stroke-width="16" />
-      <ellipse cx="300" cy="470" rx="46" ry="76" fill="#3d3d3d" stroke="#ff9103" stroke-width="10" />
-    </svg>
-  )}
 </div>
 
 <style>
   .armino-vivo { position: relative; width: var(--size); aspect-ratio: 1; }
-  img, .auris { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; }
   img { opacity: 0; }
   [data-ojos="abiertos"][data-boca="cerrada"] img[data-cara="abiertos-cerrada"],
   [data-ojos="abiertos"][data-boca="abierta"] img[data-cara="abiertos-abierta"],
@@ -75,23 +60,52 @@ const caras = [
 </style>
 
 <script>
+  // Solo se anima lo que está en pantalla y con la pestaña visible: la página
+  // puede quedar abierta mientras se juega y no tiene que gastar de más.
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  for (const el of document.querySelectorAll<HTMLElement>(".armino-vivo")) {
-    if (quieto) continue;
+  const animar = (el: HTMLElement) => {
+    let visible = false;
+    let parpadeo: number | undefined;
+    let boca: number | undefined;
 
     // Parpadeo: cierra los ojos 140 ms cada 2,5–5,5 s.
-    const parpadear = () => {
-      el.dataset.ojos = "cerrados";
-      setTimeout(() => (el.dataset.ojos = "abiertos"), 140);
-      setTimeout(parpadear, 2500 + Math.random() * 3000);
+    const programarParpadeo = (espera: number) => {
+      clearTimeout(parpadeo);
+      parpadeo = window.setTimeout(() => {
+        el.dataset.ojos = "cerrados";
+        window.setTimeout(() => (el.dataset.ojos = "abiertos"), 140);
+        programarParpadeo(2500 + Math.random() * 3000);
+      }, espera);
     };
-    setTimeout(parpadear, 1500);
 
-    // Boca: alterna mientras data-hablando sea "true".
-    setInterval(() => {
-      const habla = el.dataset.hablando === "true";
-      el.dataset.boca = habla && el.dataset.boca === "cerrada" ? "abierta" : "cerrada";
-    }, 130);
-  }
+    // Boca: alterna solo mientras data-hablando sea "true".
+    const actualizarBoca = () => {
+      const habla = el.dataset.hablando === "true" && visible;
+      if (habla && boca === undefined) {
+        boca = window.setInterval(() => (el.dataset.boca = el.dataset.boca === "cerrada" ? "abierta" : "cerrada"), 130);
+      } else if (!habla && boca !== undefined) {
+        clearInterval(boca);
+        boca = undefined;
+        el.dataset.boca = "cerrada";
+      }
+    };
+
+    const actualizar = () => {
+      visible = estaEnPantalla && document.visibilityState === "visible";
+      if (visible) programarParpadeo(1500);
+      else clearTimeout(parpadeo);
+      actualizarBoca();
+    };
+
+    let estaEnPantalla = false;
+    new IntersectionObserver(([e]) => {
+      estaEnPantalla = e.isIntersecting;
+      actualizar();
+    }).observe(el);
+    document.addEventListener("visibilitychange", actualizar);
+    new MutationObserver(actualizarBoca).observe(el, { attributes: true, attributeFilter: ["data-hablando"] });
+  };
+
+  if (!quieto) document.querySelectorAll<HTMLElement>(".armino-vivo").forEach(animar);
 </script>
