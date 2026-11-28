@@ -16,4 +16,8 @@ export default defineConfig({
   site,
   base,
   integrations: site ? [sitemap()] : [],
+  // Algunos SVG propios (las caras del Armiño, la marca de agua) se pasan a WebP:
+  // dibujarlos como vector en cada scroll es más caro. Son archivos nuestros, no
+  // de terceros, así que rasterizarlos es seguro.
+  image: { dangerouslyProcessSVG: true },
 });
