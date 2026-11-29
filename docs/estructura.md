@@ -37,7 +37,7 @@ src/
 public/                       Archivos servidos tal cual: favicon.ico, favicon-96.png,
                               apple-touch-icon.png y og.png (vista previa al compartir)
 scripts/brand/                Generadores de los íconos y de og.png a partir del logo
-scripts/gw2/                  Importa los íconos de profesiones desde RecursosCC
+scripts/gw2/                  Importa los íconos de profesiones (de una carpeta que se indica)
 scripts/youtube/              Trae los últimos videos del canal (Lo último en YouTube)
 ```
 

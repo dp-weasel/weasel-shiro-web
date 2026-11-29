@@ -1,5 +1,5 @@
 // Profesiones y especializaciones de élite de Guild Wars 2 para la tierlist.
-// Los íconos salen de RecursosCC/GW2/Profesiones (ver scripts/gw2/importar-profesiones.mjs).
+// Los íconos están en src/assets/gw2/profesiones/ (los procesa scripts/gw2/importar-profesiones.mjs).
 // Los nombres son los oficiales del cliente en español (API de GW2 con lang=es).
 // El id de cada élite es su nombre en inglés: es el que se guarda en el navegador y en
 // los enlaces compartidos, y el nombre de su ícono. No cambiarlo.

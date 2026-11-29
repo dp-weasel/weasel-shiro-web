@@ -1,5 +1,6 @@
-// Copia los íconos de profesiones y élites de RecursosCC a src/assets/gw2/profesiones/.
-//   npm run gw2:iconos
+// Copia los íconos de profesiones y élites de una carpeta a src/assets/gw2/profesiones/.
+//   npm run gw2:iconos -- <carpeta con los PNG originales>
+// El repo ya trae los íconos procesados: solo hace falta para sumar o cambiar alguno.
 // Los originales vienen de la wiki con márgenes muy distintos (algunos son un
 // símbolo chiquito en un lienzo de 512 px): se recorta el margen transparente y
 // se centran todos en un cuadrado de 256 px para que se vean del mismo tamaño.
@@ -8,7 +9,11 @@ import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const ORIGEN = process.argv[2] ?? "../RecursosCC/GW2/Profesiones";
+const ORIGEN = process.argv[2];
+if (!ORIGEN) {
+  console.error("Uso: npm run gw2:iconos -- <carpeta con los PNG originales de la wiki>");
+  process.exit(1);
+}
 const DESTINO = "src/assets/gw2/profesiones";
 const LADO = 256;
 const MARGEN = 8;
