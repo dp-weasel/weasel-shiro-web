@@ -10,7 +10,7 @@
 #           src/assets/brand/edm/, sin .png. Con { pose: …, espejo: true } se da vuelta
 #           para que mire hacia la tierlist.
 #   frases: se elige una al azar. {n} es la especialización y {t} el nombre de la fila.
-# Los números de los comentarios son los de RecursosCC/edm-borde.
+# Los números de los comentarios son los de la numeración original de las poses de EDM.
 
 s:
   poses: [cheer, feliz-apuntando-arriba] # 010 y 009

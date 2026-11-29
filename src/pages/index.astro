@@ -20,8 +20,8 @@ import Reglas from "../components/portada/Reglas.astro";
 import Apoyar from "../components/portada/Apoyar.astro";
 import Ejemplo from "../components/ui/Ejemplo.astro";
 import Icono from "../components/ui/Icono.astro";
-import armino from "../assets/brand/weasel-auriculares.svg"; // = RecursosCC/pngTuber/weasel-auriculares.svg (optimizado con svgo)
-import sticker from "../assets/brand/weasel-sticker.png"; // = RecursosCC/pngTuber/weasel-sticker.png (reducido a 1280 px)
+import armino from "../assets/brand/weasel-auriculares.svg"; // = el logo del Armiño con auriculares, sin círculo (optimizado con svgo)
+import sticker from "../assets/brand/weasel-sticker.png"; // = el sticker del Armiño (reducido a 1280 px)
 import edmApuntando from "../assets/brand/edm/apuntando.png";
 import { leer, conNegritas } from "../lib/contenido";
 import { imagenEdm } from "../lib/imagenes";
@@ -194,7 +194,7 @@ const despedida = await leer("despedida");
     background: linear-gradient(160deg, var(--amber) 55%, var(--vermilion));
     clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
   }
-  /* Sticker "insignia" (RecursosCC/prototipoArmiño, estilo 07): centrado, un poco inclinado.
+  /* Sticker "insignia" (prototipo del Armiño, estilo 07): centrado, un poco inclinado.
      max-width evita que se meta en el corte diagonal del lado derecho. */
   .naranja img { height: 78%; width: auto; max-width: 70%; object-fit: contain; margin-right: 16%; transform: rotate(-4deg); filter: drop-shadow(0 .6rem .8rem rgb(0 0 0 / .35)); }
   /* La caja no lleva transform (el espejado va en la imagen): con transform + filter +
