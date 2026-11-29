@@ -21,8 +21,6 @@ valida al compilar contra su esquema (`src/content.config.ts`).
 | Estructura del código, imágenes y cómo agregar una funcionalidad | [docs/estructura.md](docs/estructura.md) |
 | "Lo último en YouTube": publicar los videos nuevos | [docs/youtube.md](docs/youtube.md) |
 
-Lo pendiente está en los [Issues](https://github.com/dp-weasel/weasel-shiro-web/issues).
-
 ## Comandos
 
 | Comando           | Acción                                                  |
