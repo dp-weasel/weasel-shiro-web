@@ -23,6 +23,7 @@ Consult these guides before working on related tasks:
 
 ## Este proyecto
 
+- El sitio está en español de Argentina (`lang="es-AR"`, `og:locale` `es_AR`): los textos van con voseo.
 - Todos los textos editables están en YAML en `src/content/` (guía: `docs/contenido.md`).
   Cada archivo es una colección con su esquema en `src/content.config.ts` y se lee con
   `leer("<nombre>")` de `src/lib/contenido.ts`. No escribir textos de contenido en los componentes.

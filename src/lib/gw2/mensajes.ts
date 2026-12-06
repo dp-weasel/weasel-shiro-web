@@ -25,7 +25,7 @@ export async function getCategories(): Promise<Category[]> {
 
   entries.sort(
     (a, b) =>
-      (a.data.orden ?? Infinity) - (b.data.orden ?? Infinity) || a.data.nombre.localeCompare(b.data.nombre, "es"),
+      (a.data.orden ?? Infinity) - (b.data.orden ?? Infinity) || a.data.nombre.localeCompare(b.data.nombre, "es-AR"),
   );
 
   return entries.map(({ id, data }) => {
