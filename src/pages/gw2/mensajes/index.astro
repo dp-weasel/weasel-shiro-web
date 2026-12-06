@@ -1,6 +1,7 @@
 ---
 // Mensajes de GW2 listos para copiar. A la izquierda, el buscador, las pestañas y
-// la lista; a la derecha, EDM opinando, la vista previa del chat y los pasos.
+// la lista; a la derecha, EDM opinando (arranca oculta; «Mostrar a EDM» la muestra y
+// el navegador lo recuerda), la vista previa del chat y los pasos.
 // Textos y frases de EDM en src/content/gw2/pagina-mensajes.yaml; los mensajes,
 // en src/content/gw2/mensajes/.
 import { getImage } from "astro:assets";
@@ -44,20 +45,21 @@ const frases = {
       <SearchBox />
       <Tabs categories={categories} conteo />
 
-      <aside class="lado" aria-label="EDM te ayuda">
+      <aside class="lado sin-edm" aria-label="EDM te ayuda">
         <div class="botones-lado">
           <Transferencia />
-          <button type="button" class="ver-edm" data-ver-edm aria-pressed="true" aria-controls="edm"><Icono nombre="eye-off" cuando="activo" /><Icono nombre="eye" cuando="inactivo" /> <span data-texto>Ocultar a EDM</span></button>
+          <button type="button" class="ver-edm" data-ver-edm aria-pressed="false" aria-controls="edm"><Icono nombre="eye-off" cuando="activo" /><Icono nombre="eye" cuando="inactivo" /> <span data-texto>Mostrar a EDM</span></button>
         </div>
         <script is:inline>
-          // Aplica la preferencia antes de pintar, para que EDM no aparezca y desaparezca.
+          // EDM arranca oculta. Si la persona eligió verla, se muestra antes de pintar, para que
+          // no aparezca de golpe.
           try {
-            if (localStorage.getItem("gw2-mensajes-edm") === "no") document.currentScript.parentElement.classList.add("sin-edm");
+            if (localStorage.getItem("gw2-mensajes-edm") === "si") document.currentScript.parentElement.classList.remove("sin-edm");
           } catch (_) {}
         </script>
         <div class="edm" id="edm">
           <Bocadillo quien="edm" cola="abajo"><p data-dice aria-live="polite">{frases.inicio.frase}</p></Bocadillo>
-          <img class="pose" data-pose src={frases.inicio.pose} alt="EDM" width="180" height="240" />
+          <img class="pose" data-pose src={frases.inicio.pose} alt="EDM" width="180" height="240" loading="lazy" />
           <data id="frases-edm" value={JSON.stringify(frases)} hidden></data>
         </div>
         <figure class="chat">
@@ -162,9 +164,15 @@ const frases = {
   const largo = document.querySelector<HTMLElement>("[data-vista-largo]")!;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Precarga las poses para que el cambio sea instantáneo.
-  const urls = [frases.inicio, frases.largo, frases.otra, ...Object.values(frases.categorias)].map((d) => d.pose);
-  for (const v of new Set([...urls, ...frases.copiado.poses])) new Image().src = v;
+  // Precarga las poses para que el cambio sea instantáneo, recién cuando EDM está a la vista.
+  // Oculta no descarga nada: su imagen es diferida (loading="lazy") y no se dibuja.
+  let precargadas = false;
+  const precargar = () => {
+    if (precargadas) return;
+    precargadas = true;
+    const urls = [frases.inicio, frases.largo, frases.otra, ...Object.values(frases.categorias)].map((d) => d.pose);
+    for (const v of new Set([...urls, ...frases.copiado.poses])) new Image().src = v;
+  };
 
   const alAzar = <T,>(lista: T[], antes?: T) => {
     const opciones = lista.length > 1 ? lista.filter((x) => x !== antes) : lista;
@@ -196,7 +204,7 @@ const frases = {
     else decir(alAzar(frases.copiado.frases, dice.textContent ?? ""), alAzar(frases.copiado.poses, pose.getAttribute("src") ?? ""));
   });
 
-  // Mostrar u ocultar a EDM. Es una preferencia de quien mira y se recuerda en el navegador.
+  // Mostrar u ocultar a EDM (arranca oculta). Es una preferencia de quien mira y se recuerda en el navegador.
   const lado = document.querySelector<HTMLElement>(".lado")!;
   const botonEdm = document.querySelector<HTMLButtonElement>("[data-ver-edm]")!;
   const CLAVE_EDM = "gw2-mensajes-edm";
@@ -204,6 +212,7 @@ const frases = {
     lado.classList.toggle("sin-edm", !si);
     botonEdm.setAttribute("aria-pressed", String(si));
     botonEdm.querySelector("[data-texto]")!.textContent = si ? "Ocultar a EDM" : "Mostrar a EDM";
+    if (si) precargar();
   };
   mostrarEdm(!lado.classList.contains("sin-edm"));
   botonEdm.addEventListener("click", () => {

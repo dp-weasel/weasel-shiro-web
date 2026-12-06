@@ -7,6 +7,7 @@ titulo: Mensajes de GW2
 intro: "Mensajes listos para el chat del juego: metas, grupos de fractales, raids. Tocá uno y se copia. Podés editarlos o agregar los tuyos, y se guardan solos en tu navegador."
 
 # Lo que dice EDM al costado, y con qué pose (archivos de src/assets/brand/edm/, sin .png).
+# EDM arranca oculta: aparece si la persona toca «Mostrar a EDM» (y el navegador lo recuerda).
 edm:
   # Al abrir la página.
   inicio:

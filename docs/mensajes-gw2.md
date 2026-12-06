@@ -37,9 +37,13 @@ textos editados, claves eliminadas y mensajes agregados. Por eso los mensajes nu
 le aparecen a todo el mundo, y si una persona editó un mensaje, conserva su versión aunque cambies
 el original. Ver `src/scripts/mensajes/messages-store.ts` y `src/scripts/mensajes/messages-editor.ts`.
 
+EDM, que comenta al costado lo que hacés, arranca **oculta**: con «Mostrar a EDM» aparece, y el
+navegador recuerda la elección (clave `gw2-mensajes-edm`). Lo que dice está en
+`src/content/gw2/pagina-mensajes.yaml`.
+
 ## Exportar e importar
 
-Al lado de «Ocultar a EDM» están **Exportar** e **Importar**. Exportar descarga en YAML lo que la
+Al lado de «Mostrar a EDM» están **Exportar** e **Importar**. Exportar descarga en YAML lo que la
 persona ve en cada pestaña (Personalizado incluido). El formato es el mismo para importar:
 
 ```yaml
