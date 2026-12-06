@@ -1,5 +1,7 @@
 # "Te presento al equipo": los personajes del canal.
-#   id: weasel, armino o edm. Elige la imagen de la tarjeta (la de Weasel es un hueco para una foto).
+#   id:   weasel, armino o edm. Elige la imagen de la tarjeta (la de Weasel es un hueco para una foto).
+#   foto: opcional. Para poner tu foto: copiala a src/assets/equipo/ y escribí acá su nombre
+#         (p. ej. foto: weasel.jpg). Conviene vertical (3:4 o parecido): se recorta al centro.
 
 titulo: Te presento al equipo
 

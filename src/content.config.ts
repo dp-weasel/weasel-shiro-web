@@ -27,6 +27,11 @@ const icono = z.enum(nombresIconos, {
   error: `El ícono tiene que ser uno de: ${nombresIconos.join(", ")} (para sumar otro, ver src/lib/iconos.ts)`,
 });
 
+/** Una imagen de src/assets/equipo/, con su extensión (p. ej. weasel.jpg). */
+const foto = z
+  .string()
+  .regex(/^[^/\\]+\.(jpe?g|png|webp|avif)$/i, "La foto va como el nombre de un archivo de src/assets/equipo/, con su extensión (p. ej. weasel.jpg)");
+
 /** Quién presenta la sección, con un globo de diálogo arriba del contenido. */
 const presenta = z.discriminatedUnion("quien", [
   z.object({ quien: z.literal("armino"), texto }),
@@ -78,7 +83,7 @@ const equipo = archivo(
     titulo: texto,
     presenta,
     personajes: z.array(
-      z.object({ id: z.enum(["weasel", "armino", "edm"]), nombre: texto, rol: texto, texto, dato: texto.optional() }),
+      z.object({ id: z.enum(["weasel", "armino", "edm"]), nombre: texto, rol: texto, texto, dato: texto.optional(), foto: foto.optional() }),
     ),
   }),
 );
