@@ -6,7 +6,8 @@ descripcion: "Armá tu tierlist de profesiones y especializaciones de élite de 
 titulo: Tierlist de GW2
 intro: "Ubicá las profesiones y élites en cada fila. EDM opina de cada una y al final la descargás como imagen o compartís el enlace. Se guarda sola en tu navegador."
 
-# EDM antes de que se mueva la primera ficha.
+# EDM antes de que se mueva la primera ficha. Arranca oculta: aparece si la persona toca
+# «Mostrar a EDM» (y el navegador lo recuerda).
 edm_inicio:
   pose: saludando
   frase: "¡Arrastrá una ficha y te digo qué opino!"

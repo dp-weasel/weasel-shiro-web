@@ -1,6 +1,6 @@
 ---
-// Tierlist de profesiones de GW2: escenario 16:9 con EDM que opina, filas
-// editables, plantillas, filtros e imagen o enlace para compartir.
+// Tierlist de profesiones de GW2: escenario 16:9 con EDM que opina (arranca oculta;
+// «Mostrar a EDM» la muestra y el navegador lo recuerda), filas editables, plantillas, filtros e imagen o enlace para compartir.
 // Las filas se arman en el navegador (src/scripts/tierlist/); las fichas se
 // renderizan acá en el banco y el script las mueve a su fila.
 import { getImage } from "astro:assets";
@@ -35,7 +35,14 @@ const poses = Object.fromEntries(
 const config = { plantillas, reacciones: reaccionesEdm, poses };
 ---
 
-<div class="tierlist" data-tierlist data-config={JSON.stringify(config)}>
+<div class="tierlist sin-edm" data-tierlist data-config={JSON.stringify(config)}>
+  <script is:inline>
+    // EDM arranca oculta. Si la persona eligió verla, se muestra antes de pintar, para que
+    // no aparezca de golpe.
+    try {
+      if (localStorage.getItem("gw2-tierlist-edm") === "si") document.currentScript.parentElement.classList.remove("sin-edm");
+    } catch (_) {}
+  </script>
   <div class="tl-barra" role="toolbar" aria-label="Acciones de la tierlist">
     <label class="campo">
       <span>Plantilla</span>
@@ -51,7 +58,7 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
       <button type="button" class="btn" data-accion="pantalla"><Icono nombre="maximize" /> Pantalla completa</button>
     </div>
     <div class="grupo derecha">
-      <button type="button" class="btn" data-accion="edm" aria-pressed="true"><Icono nombre="eye-off" cuando="activo" /><Icono nombre="eye" cuando="inactivo" /> <span data-texto>Ocultar a EDM</span></button>
+      <button type="button" class="btn" data-accion="edm" aria-pressed="false"><Icono nombre="eye-off" cuando="activo" /><Icono nombre="eye" cuando="inactivo" /> <span data-texto>Mostrar a EDM</span></button>
       <button type="button" class="btn" data-accion="vaciar" title="Devuelve todas las fichas al banco; las filas quedan como están"><Icono nombre="undo-2" /> Vaciar lista</button>
       <button type="button" class="btn" data-accion="restablecer" title="Vuelve a las filas S a D, sin fichas"><Icono nombre="rotate-ccw" /> Restablecer</button>
     </div>
@@ -71,7 +78,7 @@ const config = { plantillas, reacciones: reaccionesEdm, poses };
         <input class="etiqueta-tema titulo-marca" data-subtitulo aria-label="Tema de la tierlist" maxlength="28" />
         <div class="tl-edm" data-edm aria-live="polite">
           <Bocadillo quien="edm" cola="abajo" class="tl-dice"><p data-edm-texto>{edm_inicio.frase}</p></Bocadillo>
-          <div class="tl-edm-foto"><img data-edm-img src={poses[edm_inicio.pose]} alt="EDM" /></div>
+          <div class="tl-edm-foto"><img data-edm-img src={poses[edm_inicio.pose]} alt="EDM" loading="lazy" /></div>
         </div>
       </div>
     </aside>
