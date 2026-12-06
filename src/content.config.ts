@@ -22,8 +22,6 @@ function archivo<S extends z.ZodType>(ruta: string, schema: S) {
 
 const texto = z.string().trim().min(1, "Hay un texto vacío");
 const pose = z.enum(posesEdm, { error: `La pose de EDM tiene que ser una de: ${posesEdm.join(", ")}` });
-/** Etiqueta punteada que marca contenido supuesto (EJEMPLO, Idea…). Borrala cuando el contenido sea real. */
-const etiqueta = texto.optional();
 /** Un ícono de Lucide de los que están en src/lib/iconos.ts. */
 const icono = z.enum(nombresIconos, {
   error: `El ícono tiene que ser uno de: ${nombresIconos.join(", ")} (para sumar otro, ver src/lib/iconos.ts)`,
@@ -44,8 +42,6 @@ const perfil = archivo(
   "sitio/perfil.yaml",
   z.object({
     nombre: texto,
-    frase: texto.optional(),
-    bio: z.array(texto).optional(),
     redes: z
       .array(
         z.object({
@@ -87,16 +83,7 @@ const equipo = archivo(
   }),
 );
 
-const historia = archivo(
-  "portada/historia.yaml",
-  z.object({
-    titulo: texto,
-    presenta,
-    etiqueta,
-    parrafos: z.array(texto).min(1),
-    ficha: z.array(z.object({ dato: texto, valor: texto })).optional(),
-  }),
-);
+const historia = archivo("portada/historia.yaml", z.object({ titulo: texto, presenta, parrafos: z.array(texto).min(1) }));
 
 const stickers = archivo(
   "portada/stickers.yaml",
@@ -105,8 +92,7 @@ const stickers = archivo(
     presenta,
     stickers: z.array(z.object({ nombre: texto, pose, uso: texto, tambien: texto.optional() })),
     nota: texto.optional(),
-    etiqueta,
-    usos: z.array(z.object({ cuando: texto, texto, etiqueta })),
+    usos: z.array(z.object({ cuando: texto, texto })),
   }),
 );
 
@@ -115,7 +101,7 @@ const comandos = archivo(
   z.object({
     titulo: texto,
     presenta,
-    comandos: z.array(z.object({ comando: texto, que_hace: texto, etiqueta })),
+    comandos: z.array(z.object({ comando: texto, que_hace: texto })),
   }),
 );
 
@@ -141,7 +127,7 @@ const youtube = archivo(
 
 const reglas = archivo(
   "portada/reglas.yaml",
-  z.object({ titulo: texto, presenta, etiqueta, reglas: z.array(z.object({ titulo: texto, texto })) }),
+  z.object({ titulo: texto, presenta, reglas: z.array(z.object({ titulo: texto, texto })) }),
 );
 
 const herramientas = archivo(

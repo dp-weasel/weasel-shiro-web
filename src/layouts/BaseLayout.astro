@@ -19,12 +19,10 @@ interface Props {
   description?: string;
   /** Imagen al compartir el enlace, relativa a public/. 1200×630 recomendado. */
   image?: string;
-  /** Páginas de prueba (p. ej. variantes de diseño) que no deben aparecer en buscadores. */
-  noindex?: boolean;
 }
 
 const { nombre: SITE_NAME } = await leer("perfil");
-const { title, description = "", image = "og.png", noindex = false } = Astro.props;
+const { title, description = "", image = "og.png" } = Astro.props;
 
 // Las redes sociales solo aceptan URLs absolutas, que dependen de SITE_URL
 // (ver astro.config.mjs). Sin ella se omiten en vez de publicar URLs rotas.
@@ -42,14 +40,13 @@ const imageUrl = site && new URL(ruta(image), site).href;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#e64a19" />
 
     <link rel="icon" href={ruta("/favicon.ico")} sizes="48x48" />
     <link rel="icon" type="image/png" href={ruta("/favicon-96.png")} sizes="96x96" />
     <link rel="apple-touch-icon" href={ruta("/apple-touch-icon.png")} />
 
-    <!-- Vista previa al compartir (OpenGraph: Discord, WhatsApp, Facebook; Twitter/X) -->
+    {/* Vista previa al compartir (OpenGraph: Discord, WhatsApp, Facebook; Twitter/X) */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="es_ES" />

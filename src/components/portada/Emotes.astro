@@ -5,16 +5,13 @@
 import { Image } from "astro:assets";
 import { leer } from "../../lib/contenido";
 import { imagenEdm } from "../../lib/imagenes";
-import Ejemplo from "../ui/Ejemplo.astro";
 
-const { stickers, nota, etiqueta } = await leer("stickers");
-interface Props { cantidad?: number }
-const { cantidad = stickers.length } = Astro.props;
+const { stickers, nota } = await leer("stickers");
 ---
 
 <div class="emotes">
   <ul>
-    {stickers.slice(0, cantidad).map((e) => (
+    {stickers.map((e) => (
       <li>
         <Image src={imagenEdm(e.pose)} alt={`EDM: ${e.nombre}`} height={180} />
         <code>{e.nombre}</code>
@@ -23,7 +20,7 @@ const { cantidad = stickers.length } = Astro.props;
       </li>
     ))}
   </ul>
-  {(nota || etiqueta) && <p class="nota">{nota} {etiqueta && <Ejemplo texto={etiqueta} />}</p>}
+  {nota && <p class="nota">{nota}</p>}
 </div>
 
 <style>

@@ -1,9 +1,8 @@
 ---
 // Portada: banner diagonal, charla entre el Armiño y EDM, equipo, historia,
-// stickers, comandos, videos, reglas, herramientas, apoyo y preguntas.
+// stickers, comandos, videos, reglas, herramientas, apoyo, preguntas y despedida.
 // Todos los textos están en src/content/portada/ (un YAML por sección; ver
-// docs/contenido.md). Lo que falta definir lleva una `etiqueta` (EJEMPLO,
-// Idea…) en su YAML (pendientes en los Issues del repo).
+// docs/contenido.md).
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "@fontsource-variable/unbounded";
@@ -18,7 +17,6 @@ import Comandos from "../components/portada/Comandos.astro";
 import Videos from "../components/portada/Videos.astro";
 import Reglas from "../components/portada/Reglas.astro";
 import Apoyar from "../components/portada/Apoyar.astro";
-import Ejemplo from "../components/ui/Ejemplo.astro";
 import Icono from "../components/ui/Icono.astro";
 import armino from "../assets/brand/weasel-auriculares.svg"; // = el logo del Armiño con auriculares, sin círculo (optimizado con svgo)
 import sticker from "../assets/brand/weasel-sticker.png"; // = el sticker del Armiño (reducido a 1280 px)
@@ -43,8 +41,8 @@ const despedida = await leer("despedida");
 ---
 
 <BaseLayout title={banner.pestana} description={banner.descripcion}>
-  <main data-escena>
-    <!-- 1. Banner (de la variante 2) -->
+  <main>
+    {/* 1. Banner */}
     <section class="banner">
       <div class="naranja" aria-hidden="true">
         <Image src={sticker} alt="" width={640} widths={[320, 480, 640, 960, 1280]} sizes="(max-width: 48rem) 60vw, 30vw" loading="eager" />
@@ -60,10 +58,10 @@ const despedida = await leer("despedida");
       </div>
     </section>
 
-    <!-- Franja: cinta naranja que separa el banner del contenido. -->
+    {/* Franja: cinta naranja que separa el banner del contenido. */}
     <div class="franja" aria-hidden="true"></div>
 
-    <!-- 2. Cómo es el canal, charlado (de la 5) -->
+    {/* 2. Cómo es el canal, charlado entre el Armiño y EDM */}
     <section class="charla" aria-labelledby="valores">
       <h2 id="valores" class="titulo-marca">{canal.titulo}</h2>
       {canal.charla.map((t) =>
@@ -81,7 +79,7 @@ const despedida = await leer("despedida");
       )}
     </section>
 
-    <!-- 3. Equipo e historia (de la 4), presentados por el Armiño -->
+    {/* 3. Equipo e historia, presentados por el Armiño */}
     <section class="bloque" aria-labelledby="equipo">
       <h2 id="equipo" class="titulo-marca">{equipo.titulo}</h2>
       <Presenta {...equipo.presenta} />
@@ -94,7 +92,7 @@ const despedida = await leer("despedida");
       <SobreMi />
     </section>
 
-    <!-- 4. Stickers y chat, presentados por EDM -->
+    {/* 4. Stickers y chat, presentados por EDM */}
     <section class="bloque" aria-labelledby="emotes">
       <h2 id="emotes" class="titulo-marca">{stickers.titulo}</h2>
       <Presenta {...stickers.presenta} />
@@ -105,7 +103,6 @@ const despedida = await leer("despedida");
             <span class="paso">{i + 1}</span>
             <strong>{u.cuando}</strong>
             <p>{u.texto}</p>
-            {u.etiqueta && <Ejemplo texto={u.etiqueta} />}
           </li>
         ))}
       </ol>
@@ -128,7 +125,7 @@ const despedida = await leer("despedida");
       <Reglas />
     </section>
 
-    <!-- 5. Herramientas: EDM señala las tarjetas -->
+    {/* 5. Herramientas: EDM señala las tarjetas */}
     <section class="bloque angosto" aria-labelledby="herramientas">
       <h2 id="herramientas" class="titulo-marca">{herramientas.titulo}</h2>
       <div class="señala aparece">
@@ -150,7 +147,7 @@ const despedida = await leer("despedida");
       <Apoyar />
     </section>
 
-    <!-- 6. Preguntas frecuentes (de la 2) -->
+    {/* 6. Preguntas frecuentes */}
     <section class="bloque angosto" aria-labelledby="faq">
       <h2 id="faq" class="titulo-marca">{preguntas.titulo}</h2>
       <div class="faq">
@@ -163,13 +160,13 @@ const despedida = await leer("despedida");
       </div>
     </section>
 
-    <!-- 7. Cierre: EDM -->
+    {/* 7. Cierre: EDM */}
     <section class="cierre aparece">
       <Image src={imagenEdm(despedida.edm.pose)} alt={descripcionPose[despedida.edm.pose]} width={260} />
       <Bocadillo quien="edm" cola="izquierda"><p>{despedida.edm.texto}</p></Bocadillo>
     </section>
 
-    <!-- El Armiño se asoma desde la línea del pie al llegar al final (de la 4) -->
+    {/* El Armiño se asoma desde la línea del pie al llegar al final */}
     <div class="asomo" aria-hidden="true">
       <Bocadillo quien="armino" cola="derecha" class="chau"><p>{despedida.armino_al_final}</p></Bocadillo>
       <div class="ventanita"><ArminoVivo size="9rem" class="armino-chau" /></div>
@@ -194,7 +191,7 @@ const despedida = await leer("despedida");
     background: linear-gradient(160deg, var(--amber) 55%, var(--vermilion));
     clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
   }
-  /* Sticker "insignia" (prototipo del Armiño, estilo 07): centrado, un poco inclinado.
+  /* Sticker del Armiño: centrado y un poco inclinado.
      max-width evita que se meta en el corte diagonal del lado derecho. */
   .naranja img { height: 78%; width: auto; max-width: 70%; object-fit: contain; margin-right: 16%; transform: rotate(-4deg); filter: drop-shadow(0 .6rem .8rem rgb(0 0 0 / .35)); }
   /* La caja no lleva transform (el espejado va en la imagen): con transform + filter +
@@ -218,18 +215,15 @@ const despedida = await leer("despedida");
   }
   .nombre::after { content: ""; display: block; width: 1.4em; height: .12em; margin-top: .12em; background: var(--amber); transform: skewX(-25deg); }
 
-
-  /* Franja: cinta naranja inclinada debajo del banner, como en la variante 2. */
+  /* Franja: cinta naranja inclinada debajo del banner. */
   .franja {
     margin-top: -1.5rem; position: relative; z-index: 2;
     height: 2.75rem;
     background: linear-gradient(135deg, var(--vermilion), var(--amber));
     clip-path: polygon(0 1.5rem, 100% 0, 100% calc(100% - 1.5rem), 0 100%);
-    color: var(--charcoal);
   }
   .lead { margin: 0 0 1.5rem; color: #cfcfcf; font-size: 1.1rem; font-weight: 500; }
   .banner :global(.btn:not(.primary):not(.youtube)) { background: #2b2b2b; border-color: #3d3d3d; color: var(--brand, var(--snow)); }
-  .banner :global(.btn[aria-label^="X"]) { color: var(--snow); }
 
   /* ---------- Charla ---------- */
   .charla { max-width: 46rem; margin: 5rem auto 0; padding: 0 1rem; display: grid; gap: 1.5rem; }
@@ -243,7 +237,7 @@ const despedida = await leer("despedida");
   .bloque { max-width: 60rem; margin: 5rem auto 0; padding: 0 1rem; }
   .bloque.angosto { max-width: 46rem; }
 
-  /* Cómo se usan los stickers: tres pasos */
+  /* Cómo se usan los stickers: pasos numerados */
   .uso { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
   .uso li { position: relative; padding: 1rem 1rem 1rem 3.5rem; border-radius: 1rem; border: 2px dashed var(--border); }
   .uso li:last-child { border-color: var(--magenta); }
@@ -268,7 +262,7 @@ const despedida = await leer("despedida");
   .tool-card strong { font-size: 1.1rem; }
   .edm-apunta { position: absolute; right: -1rem; top: 50%; width: 8rem; height: auto; transform: translateY(-45%); }
 
-  /* Preguntas (estilo de la 2) */
+  /* Preguntas frecuentes */
   .faq { display: grid; gap: .5rem; }
   details { border-left: 4px solid var(--border); background: var(--surface); }
   details[open] { border-left-color: var(--amber); }
@@ -302,7 +296,7 @@ const despedida = await leer("despedida");
     /* Arriba del panel, para que el corte diagonal de abajo no muerda el círculo. */
     .naranja { place-items: start center; padding-top: 1rem; }
     .naranja img { height: 12.5rem; max-width: 80%; margin: 0; }
-      .texto { padding: 1.5rem 1rem 3rem; }
+    .texto { padding: 1.5rem 1rem 3rem; }
     .marca-agua { --ancho: 90vw; top: 70%; }
   }
   @media (max-width: 44rem) {

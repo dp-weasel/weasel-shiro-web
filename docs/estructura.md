@@ -9,8 +9,9 @@ src/
 │       └── mensajes/*.yaml       Pestañas y mensajes de GW2 (un archivo por pestaña)
 ├── content.config.ts         Esquema de cada YAML (se valida al compilar)
 ├── assets/                   Imágenes que Astro optimiza al compilar
-│   ├── brand/                  Logo, Armiño (SVG), poses de EDM, miniaturas de videos
-│   └── gw2/profesiones/        Íconos de la tierlist
+│   ├── brand/                  Logo y sticker del Armiño, sus caras (SVG) y las poses de EDM
+│   ├── gw2/profesiones/        Íconos de la tierlist
+│   └── youtube/                Miniaturas de "Lo último en YouTube" (las trae npm run videos)
 ├── lib/                      Lógica compartida
 │   ├── contenido.ts            leer("<archivo>"): lee un YAML de src/content/
 │   ├── perfil.ts  redes.ts     Perfil con el ícono de cada red
@@ -19,11 +20,11 @@ src/
 ├── layouts/BaseLayout.astro  Documento base: <head>, cabecera, pie, tema sin parpadeo
 ├── components/               Una pieza de la interfaz por archivo, con sus estilos
 │   ├── layout/                 Cabecera, pie, redes y botón de tema
-│   ├── marca/                  Armiño animado, bocadillos, botones de redes, logo
+│   ├── marca/                  Armiño animado, bocadillos y botones de redes del banner
 │   ├── portada/                Secciones de la portada y el globo que las presenta
 │   ├── mensajes/               Buscador, pestañas, mensaje copiable y editor
 │   ├── tierlist/               La tierlist
-│   └── ui/                     Piezas genéricas: avisos (Toast), etiqueta EJEMPLO
+│   └── ui/                     Piezas genéricas: íconos (Icono) y avisos (Toast)
 ├── scripts/                  Lógica del navegador
 │   ├── comun/                  Tema, portapapeles, avisos, normalización de texto
 │   ├── mensajes/               Pestañas, búsqueda y edición de mensajes (localStorage)

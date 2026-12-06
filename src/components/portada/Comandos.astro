@@ -2,7 +2,6 @@
 // Lo que pasa en pantalla según lo que escribas en el chat.
 // Textos en src/content/portada/comandos.yaml.
 import { leer } from "../../lib/contenido";
-import Ejemplo from "../ui/Ejemplo.astro";
 
 const { comandos } = await leer("comandos");
 ---
@@ -11,7 +10,7 @@ const { comandos } = await leer("comandos");
   {comandos.map((c) => (
     <li>
       <code>{c.comando}</code>
-      <span>{c.que_hace} {c.etiqueta && <Ejemplo texto={c.etiqueta} />}</span>
+      <span>{c.que_hace}</span>
     </li>
   ))}
 </ul>

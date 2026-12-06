@@ -10,7 +10,7 @@ import { ruta } from "../../lib/rutas";
 const { nombre } = await leer("perfil");
 const { enlaces } = await leer("menu");
 const current = Astro.url.pathname.replace(/\/?$/, "/");
-// Las subpáginas (p. ej. las versiones de /gw2/mensajes/) marcan su sección.
+// Cada enlace queda marcado en su página y en las que cuelguen de ella (Inicio, solo en /).
 const activo = (href: string) => (href === "/" ? current === ruta("/") : current.startsWith(ruta(href)));
 ---
 
@@ -54,7 +54,8 @@ const activo = (href: string) => (href === "/" ? current === ruta("/") : current
     overflow: hidden;
     background: linear-gradient(135deg, var(--vermilion), var(--amber));
   }
-  /* Mismo encuadre que Logo.astro: dibujo vertical ajustado por alto. */
+  /* El dibujo es vertical (≈ 0,77:1): se ajusta por alto, un poco más grande que el círculo
+     y bajado un 4 % para que no se corte la vincha de los auriculares. */
   .mini-logo img { display: block; height: 105%; width: auto; margin: 4% auto 0; }
   nav { display: flex; gap: .25rem; }
   nav a {

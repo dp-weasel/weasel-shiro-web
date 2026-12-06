@@ -6,5 +6,3 @@ export async function leerPerfil() {
   const perfil = await leer("perfil");
   return { ...perfil, redes: perfil.redes.map((r) => ({ ...r, icon: iconosRedes[r.red] })) };
 }
-
-export type RedSocial = Awaited<ReturnType<typeof leerPerfil>>["redes"][number];

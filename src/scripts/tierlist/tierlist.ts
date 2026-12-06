@@ -391,6 +391,5 @@ export function iniciarTierlist(raiz: HTMLElement): void {
     edmCaja.classList.add("reacciona");
   }
 
-
   pintar();
 }
