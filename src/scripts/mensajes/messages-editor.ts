@@ -270,7 +270,7 @@ export function initMessageEditor(root: HTMLElement): void {
   for (const tab of panels.keys()) render(tab);
   notifyChanged();
 
-  // Exportar e importar (botones al lado de «Ocultar a EDM»).
+  // Exportar e importar (botones al lado del de mostrar u ocultar a EDM).
   const baseSinPersonalizado = new Map([...base].filter(([tab]) => tab !== CUSTOM_TAB.id));
   initTransferencia({
     base: baseSinPersonalizado,
