@@ -32,6 +32,7 @@ valida al compilar contra su esquema (`src/content.config.ts`).
 | `npm run preview` | Sirve `dist/` para revisarlo antes de publicar          |
 | `npm run brand:icons` | Regenera los íconos de `public/` desde el logo      |
 | `npm run brand:og` | Regenera `public/og.png` (vista previa al compartir)   |
+| `npm run gw2:iconos -- <carpeta>` | Importa los íconos de profesiones de GW2 desde los PNG originales |
 | `npm run videos`  | Trae los últimos videos de YouTube (sin commit ni push) |
 | `npm run videos:publicar` | Trae los videos, compila, mergea a `master` y hace push |
 

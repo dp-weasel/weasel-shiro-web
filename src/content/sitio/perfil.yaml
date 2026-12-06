@@ -20,11 +20,3 @@ redes:
     usuario: "@weasel_shiro"
     url: https://x.com/weasel_shiro
     boton: Seguir
-
-# Hoy no se muestran en la web. Quedan acá a mano (p. ej. para copiarlos a la bio de Twitch).
-frase: Streamer · Guild Wars 2 y lo que venga
-bio:
-  - "🎧 ¡Hola! Soy Weasel, un streamer nuevo aprendiendo sobre la marcha."
-  - "🎮 Me gusta jugar Guild Wars 2, aunque también estoy abierto a probar otros juegos."
-  - "💬 El objetivo del canal es pasarla bien, compartir buenas charlas y crecer junto a la comunidad."
-  - "Gracias por pasar y ser parte 💜"

@@ -1,6 +1,6 @@
 ---
-// Botones de las redes: Twitch destacado con el degradado de la marca, el resto
-// como íconos. Igual que en la portada actual.
+// Botones de las redes en el banner: la primera de perfil.yaml, destacada con el degradado
+// de la marca y su texto; las demás, solo con el ícono.
 import { leerPerfil } from "../../lib/perfil";
 
 interface Props {
@@ -12,7 +12,7 @@ const brandColor = (hex: string) => (hex === "000000" ? "currentColor" : `#${hex
 ---
 
 <div class:list={["ctas", extra]}>
-  <a class="btn primary" href={principal.url} target="_blank" rel="noopener me" data-cta={principal.red}>
+  <a class="btn primary" href={principal.url} target="_blank" rel="noopener me">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={principal.icon.path} /></svg>
     {principal.boton}
   </a>

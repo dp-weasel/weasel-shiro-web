@@ -1,7 +1,6 @@
 # "Escribí y pasa algo": lo que pasa según lo que se escriba en el chat de Twitch.
 #   - Los que contesta el bot de Streamlabs (Cloudbot) responden en el chat.
 #   - Los demás pasan en pantalla, en el directo (ObsScenes: shared/reacciones.js y overlays/stickers/).
-#   etiqueta: opcional; marca los que todavía no existen (p. ej. idea).
 # Ojo: los comandos que empiezan con ! van entre comillas.
 
 titulo: Escribí y pasa algo

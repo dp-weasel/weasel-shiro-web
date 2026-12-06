@@ -1,9 +1,8 @@
 ---
 // Reglas del chat, numeradas. Textos en src/content/portada/reglas.yaml.
 import { leer } from "../../lib/contenido";
-import Ejemplo from "../ui/Ejemplo.astro";
 
-const { reglas, etiqueta } = await leer("reglas");
+const { reglas } = await leer("reglas");
 ---
 
 <div class="reglas">
@@ -12,7 +11,6 @@ const { reglas, etiqueta } = await leer("reglas");
       <li><strong>{r.titulo}</strong><span>{r.texto}</span></li>
     ))}
   </ol>
-  {etiqueta && <Ejemplo texto={etiqueta} />}
 </div>
 
 <style>

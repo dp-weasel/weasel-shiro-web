@@ -1,5 +1,5 @@
 # "Los stickers de EDM": palabras del chat de Twitch que hacen aparecer a EDM como sticker en el
-# directo (overlay de ObsScenes: overlays/stickers/, catálogo en ObsScenes/TODOPoses.md).
+# directo (overlay de ObsScenes: overlays/stickers/).
 #   nombre: la palabra que se escribe en el chat
 #   pose: nombre de un archivo de src/assets/brand/edm/ (sin .png)
 #   tambien: opcional; otras palabras que disparan el mismo sticker
@@ -28,7 +28,7 @@ stickers:
 
 nota: "Funcionan en el chat de Twitch durante el directo. Mayúsculas y tildes dan igual."
 
-# Pasos numerados debajo de los stickers. `etiqueta` es opcional (marca lo que todavía no existe).
+# Pasos numerados debajo de los stickers.
 usos:
   - cuando: Escribí la palabra
     texto: "Sola o en una frase («jaja no puede ser»): EDM aparece en el stream con esa pose y la palabra abajo."
