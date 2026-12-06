@@ -10,6 +10,7 @@ src/
 ├── content.config.ts         Esquema de cada YAML (se valida al compilar)
 ├── assets/                   Imágenes que Astro optimiza al compilar
 │   ├── brand/                  Logo y sticker del Armiño, sus caras (SVG) y las poses de EDM
+│   ├── equipo/                 Fotos de "Te presento al equipo" (las nombra portada/equipo.yaml)
 │   ├── gw2/profesiones/        Íconos de la tierlist
 │   └── youtube/                Miniaturas de "Lo último en YouTube" (las trae npm run videos)
 ├── lib/                      Lógica compartida

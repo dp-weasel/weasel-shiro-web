@@ -1,8 +1,10 @@
 ---
-// Los tres personajes del canal: Weasel (hueco para una foto), el Armiño y EDM.
-// Textos en src/content/portada/equipo.yaml.
+// Los tres personajes del canal: Weasel, el Armiño y EDM. Textos en src/content/portada/equipo.yaml.
+// Con `foto`, la tarjeta muestra esa imagen de src/assets/equipo/ en el marco del hueco; sin ella,
+// Weasel tiene el hueco «Tu foto acá», el Armiño está animado y EDM saluda.
 import { Image } from "astro:assets";
 import { leer } from "../../lib/contenido";
+import { fotoEquipo } from "../../lib/imagenes";
 import ArminoVivo from "../marca/ArminoVivo.astro";
 import Icono from "../ui/Icono.astro";
 import edm from "../../assets/brand/edm/saludando.png";
@@ -14,14 +16,18 @@ const { personajes } = await leer("equipo");
   {personajes.map((p) => (
     <article class:list={["p", p.id]}>
       <div class="retrato">
-        {p.id === "weasel" && (
+        {p.foto ? (
+          <Image class="foto" src={fotoEquipo(p.foto)} alt={`Foto de ${p.nombre}`} width={288} widths={[144, 288, 432]} sizes="9rem" />
+        ) : p.id === "weasel" ? (
           <div class="foto" title="Acá iría una foto tuya o un recorte de la cámara">
             <Icono nombre="camera" />
             <small>Tu foto acá</small>
           </div>
+        ) : p.id === "armino" ? (
+          <ArminoVivo size="11rem" />
+        ) : (
+          <Image src={edm} alt="EDM saludando" width={220} />
         )}
-        {p.id === "armino" && <ArminoVivo size="11rem" />}
-        {p.id === "edm" && <Image src={edm} alt="EDM saludando" width={220} />}
       </div>
       <span class="rol">{p.rol}</span>
       <h3>{p.nombre}</h3>
@@ -44,6 +50,8 @@ const { personajes } = await leer("equipo");
     box-shadow: 0 0 0 2px var(--amber); color: var(--muted); font-size: 2rem;
   }
   .foto small { font-size: .75rem; font-weight: 700; }
+  /* Con foto: la imagen ocupa el mismo marco que el hueco, recortada al centro. */
+  .retrato img.foto { width: 9rem; height: 10.5rem; object-fit: cover; background: none; }
   .rol { display: inline-block; padding: .1rem .55rem; border-radius: .4rem; background: var(--amber); color: var(--charcoal); font-family: var(--font-label); font-size: .85rem; }
   .edm .rol { background: var(--magenta); color: #fff; }
   h3 { margin: .4rem 0 .25rem; font-family: var(--font-brand); font-weight: 400; font-size: 1.6rem; }

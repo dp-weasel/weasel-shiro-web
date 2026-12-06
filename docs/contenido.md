@@ -10,7 +10,7 @@ el archivo, guardá y listo: con `npm run dev` se ve al instante, y al subir a `
 | **Portada**                                     |                                      |
 | Banner: línea de arriba, nombre, presentación   | `portada/banner.yaml`                |
 | Cómo es el canal (charla Armiño–EDM)            | `portada/como-es-el-canal.yaml`      |
-| Te presento al equipo                           | `portada/equipo.yaml`                |
+| Te presento al equipo (y tu foto: ver abajo)    | `portada/equipo.yaml`                |
 | Cómo empezó todo                                | `portada/historia.yaml`              |
 | Los stickers de EDM                             | `portada/stickers.yaml`              |
 | Escribí y pasa algo (comandos del chat)         | `portada/comandos.yaml`              |
@@ -58,3 +58,18 @@ reglas → reglas data does not match collection schema.
 ```
 
 En Cloudflare pasa lo mismo: si un archivo tiene un error, no se publica y queda la versión anterior.
+
+## Tu foto en "Te presento al equipo"
+
+1. Copiá la foto a `src/assets/equipo/` (jpg, png, webp o avif; mejor vertical, 3:4 o parecido).
+2. En `portada/equipo.yaml`, agregale a Weasel la línea `foto` con el nombre del archivo:
+
+   ```yaml
+   - id: weasel
+     nombre: Weasel
+     rol: El que juega
+     foto: weasel.jpg
+   ```
+
+La foto ocupa el marco del hueco «Tu foto acá», recortada al centro. Si el archivo no está, la
+compilación avisa cuál falta.
