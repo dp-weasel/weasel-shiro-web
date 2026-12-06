@@ -283,7 +283,7 @@ export function iniciarTierlist(raiz: HTMLElement): void {
     deshacible("Lista restablecida", antes);
   });
 
-  // Mostrar u ocultar a EDM. Es una preferencia de quien mira, no parte de la lista.
+  // Mostrar u ocultar a EDM (arranca oculta). Es una preferencia de quien mira, no parte de la lista.
   const botonEdm = $<HTMLButtonElement>("[data-accion='edm']")!;
   const CLAVE_EDM = "gw2-tierlist-edm";
   const mostrarEdm = (si: boolean) => {
@@ -292,9 +292,9 @@ export function iniciarTierlist(raiz: HTMLElement): void {
     botonEdm.querySelector("[data-texto]")!.textContent = si ? "Ocultar a EDM" : "Mostrar a EDM";
   };
   try {
-    mostrarEdm(localStorage.getItem(CLAVE_EDM) !== "no");
+    mostrarEdm(localStorage.getItem(CLAVE_EDM) === "si");
   } catch {
-    mostrarEdm(true);
+    mostrarEdm(false);
   }
   botonEdm.addEventListener("click", () => {
     const si = raiz.classList.contains("sin-edm");
